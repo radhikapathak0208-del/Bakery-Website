@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Winter Oven | Bakery Café (demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Dancing+Script:wght@600&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#123c30;--berry:#a9243d;--snow:#f6f9fb;--gold:#f0c35a;--ink:#1c2321}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+body{margin:0;font:1.05rem/1.6 Nunito,sans-serif;background:var(--snow);color:var(--ink)}
+h1,h2{font-family:"Mountains of Christmas",cursive;line-height:1.15;margin:0 0 1rem}
+h1{font-size:clamp(2.8rem,9vw,5.5rem)} h2{font-size:2.4rem;color:var(--berry)}
+nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;padding:.8rem;background:var(--berry)}
+nav a{color:#fff;font-weight:700;text-decoration:none}
+.lights{display:flex;justify-content:space-around;background:var(--pine);border-top:2px solid #06140f}
+.lights i{width:12px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:glow 2s infinite alternate}
+.lights i:nth-child(3n){background:#ff5d6c;box-shadow:0 0 12px #ff5d6c;animation-delay:.6s}
+.lights i:nth-child(3n+1){background:#8fd8ff;box-shadow:0 0 12px #8fd8ff;animation-delay:1.2s}
+@keyframes glow{to{opacity:.35}}
+header{background:var(--pine);color:#fff;text-align:center;padding:4rem 1rem 5rem}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border:0;border-radius:30px;padding:.75rem 1.6rem;font:700 1rem Nunito,sans-serif;text-decoration:none;cursor:pointer}
+section{max-width:950px;margin:auto;padding:3.5rem 1.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.card{background:#fff;border-top:6px solid var(--pine);border-radius:12px;padding:1.3rem}
+.card b{color:var(--berry)} .emoji{font-size:2.6rem}
+form{display:grid;gap:.8rem;max-width:460px}
+input,textarea{padding:.7rem;border:1px solid #b9c5c0;border-radius:8px;font:inherit}
+footer{background:var(--pine);color:#fff;text-align:center;padding:2rem 1rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+header{background:linear-gradient(135deg,#123c30,#4b2a82,#a9243d)}
+.scene{display:flex;justify-content:center;align-items:end;gap:1rem}
+.scene .art{width:min(28vw,170px)}
+.art{width:130px;display:block;margin:auto;transform-origin:bottom}
+.card{text-align:center;transition:transform .3s}
+.card:hover{transform:translateY(-8px) rotate(-1deg)}
+.card:nth-child(1){background:#ffe3e8}.card:nth-child(2){background:#fff0cc}.card:nth-child(3){background:#eae3ff}.card:nth-child(4){background:#daf3ff}
+#about{background:#fff6dc;border-radius:24px;margin-top:2rem}
+.bob{animation:bob 2.5s ease-in-out infinite}.sway{animation:sway 2s ease-in-out infinite alternate}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.steam{animation:steam 2s infinite}@keyframes steam{from{transform:translateY(8px)}to{transform:translateY(-8px);opacity:0}}
+.flame{animation:glow .8s infinite alternate}
+.banner{overflow:hidden;white-space:nowrap;background:var(--gold);padding:.7rem;font-weight:700;margin-top:2rem}
+.banner span{display:inline-block;padding-left:100%;animation:slide 18s linear infinite}
+@keyframes slide{to{transform:translateX(-100%)}}
+.flake{position:fixed;top:-2rem;z-index:3;color:#8fd8ff;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.flake{display:none}.banner span{padding:0}.banner{white-space:normal}}
+/* warm, dark winter-bakery look */
+body{background:#1b120d;color:#f8ead8}
+h2{color:var(--gold)}
+nav{background:#2b1a11}
+header{background:linear-gradient(#1b120d99,#1b120dcc),url("hero.jpg") center/cover,radial-gradient(circle at 50% 30%,#8a4b22,#2b1a11)}
+#about{background:#f6e7d0;color:#2b1a11}#about h2{color:var(--berry)}
+#menu{background:#33241c;border:2px solid #c9a46a;border-radius:18px;margin-top:2rem}
+.card{color:#2b1a11}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:3/4;background:linear-gradient(160deg,#b9722f,#3b2216);display:grid;place-items:center}
+.gallery span{font-size:4rem}
+.gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery figure:hover img{transform:scale(1.1)}
+.gallery figcaption{position:absolute;bottom:0;width:100%;padding:.5rem;background:#000a;color:#fff;text-align:center}
+footer{background:#120b07}
+.pic{position:relative;height:170px;display:grid;place-items:center;overflow:hidden;border-radius:10px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene img{width:min(27vw,170px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--gold);animation:bob 3s ease-in-out infinite}
+.scene img:nth-child(2){animation-delay:.5s}
+footer a{color:var(--gold)}
+.card:nth-child(n){background:#fff6e8}
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.5rem}
+.tabs a{background:var(--gold);color:var(--ink);padding:.4rem 1rem;border-radius:30px;text-decoration:none;font-weight:700}
+.items{list-style:none;margin:0;padding:0;text-align:left}
+.items li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px dashed #b98c5a}
+#menu .card{position:relative}
+.items,.back{display:none}
+.open::after{content:"";position:absolute;inset:0}
+.card.active{grid-column:1/-1;width:100%;max-width:600px;margin:auto;transform:none!important}
+.card.active .items{display:block;margin-bottom:1.2rem}
+.card.active .back{display:inline-block}
+.card.active .open,.viewing .card:not(.active),.viewing header,.viewing .banner,.viewing .lights,.viewing main>section:not(#menu){display:none}
+.card.active .pic{height:260px}
+/* cream and chocolate theme */
+:root{--brown:#3a2014;--choc:#6b3f26;--cream:#f8f0e5;--sand:#eee1cf;--gold:#e3b87a;--berry:#6b3f26;--ink:#2e1d13}
+body{background:var(--cream);color:var(--ink);font-family:Jost,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",serif}
+h2{color:var(--brown);font-size:2.8rem} h2 em{font-family:"Dancing Script",cursive;color:#a8662f;font-style:normal}
+h3{font-size:1.5rem;margin:.6rem 0}
+nav{background:var(--brown)}
+header{min-height:520px;display:flex;align-items:center;text-align:left;padding:3rem 8vw;background:linear-gradient(90deg,#2a160cf2 30%,#2a160c55),url("hero.jpg") right/cover,var(--brown)}
+h1{font-size:clamp(3.2rem,9vw,6rem);font-weight:500;margin:.4rem 0}
+header p{font:italic 500 1.5rem "Cormorant Garamond",serif}
+.btn{background:var(--choc);color:#fff;font-family:Jost,sans-serif;font-weight:600}
+header .btn{background:var(--cream);color:var(--brown)}
+header .btn.line{background:none;color:#fff;border:1px solid #fff}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));text-align:center;font:700 1.15rem "Cormorant Garamond",serif;padding-block:1.8rem;gap:1rem}
+.strip span{border-right:1px solid #d9c6ad} .strip span:last-child{border:0}
+#about{background:var(--sand);border-radius:180px 180px 16px 16px;text-align:center;padding-top:4.5rem}
+#menu{background:none;border:0}
+#menu .card:nth-child(n){background:#fffaf3;border:1px solid #e6d5be;border-radius:18px;padding:.9rem}
+.pic{background:var(--sand)}
+.tabs a{background:var(--sand);color:var(--brown)}
+.quote{min-height:300px;color:#fff;border-radius:18px;background:linear-gradient(90deg,#2a160cf2 40%,#2a160c33),var(--brown)}
+.quote p{font:italic 500 2.8rem/1.15 "Cormorant Garamond",serif}
+.gallery figure{background:var(--sand);border-radius:16px}
+footer{background:var(--brown);margin-top:3rem} footer a{color:var(--gold)}
+.flake{color:#e3b87a;opacity:.7}
+.strip img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px #3a201440;transition:transform .3s}
+.strip img:hover{transform:scale(1.1)}
+.tabs a{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem 1rem .3rem .3rem}
+.tabs img{width:36px;height:36px;object-fit:cover;border-radius:50%}
+.slider{position:relative;overflow:hidden;border-radius:22px;margin-bottom:1.5rem}
+.track{display:flex;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.slide{flex:0 0 100%;display:grid;justify-items:center;padding:1.5rem 1rem 2rem;background:var(--bg);color:var(--fg)}
+.slide strong{font:700 clamp(3rem,13vw,8rem)/1 "Cormorant Garamond",serif;text-transform:uppercase}
+.slide img{width:min(65vw,300px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid #fff;box-shadow:0 18px 35px #0004;margin:-1.5rem 0 1.2rem;position:relative;transform:rotate(-25deg) scale(.7);transition:transform .9s .2s}
+.slide.on img{transform:rotate(8deg)}
+.slide .btn{background:var(--fg)}
+.slider button{position:absolute;top:50%;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--brown);font-size:1.8rem;cursor:pointer}
+.prev{left:.6rem}.next{right:.6rem}
+.viewing .slider{display:none}
+/* hand-drawn menu cards */
+#menu .card:nth-child(n){background:var(--brown);color:var(--cream);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px var(--brown),inset 0 0 0 6px #e3b87a66}
+#menu .card h3{font:600 2rem "Dancing Script",cursive;color:var(--gold)}
+#menu .pic{background:none}
+.doodle{width:100%;height:100%;fill:none;stroke:var(--cream);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;animation:draw 2.5s ease both;transition:transform .3s}
+.card:hover .doodle{transform:rotate(-4deg) scale(1.06)}
+@keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+#menu .items li{border-color:#e3b87a66}
+#menu .btn{background:var(--cream);color:var(--brown)}
+.plate{width:110px;aspect-ratio:1;margin:0 auto .6rem;padding:14px;border-radius:50%;background:var(--brown);border:3px solid var(--gold)}
+.plate.small{width:96px}
+.plate.big{width:min(62vw,280px);padding:40px;margin:-.5rem auto 1.2rem}
+.plate.hero{width:min(30vw,320px);padding:40px;margin:0 0 0 auto;background:#0003}
+.tabs a{padding:.4rem 1rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;text-align:center}
+.steps article{background:#fffaf3;border:1px solid #e6d5be;border-radius:18px;padding:1.5rem}
+@media(max-width:700px){.plate.hero{display:none}}
+#menu .items b{color:var(--gold)}
+</style>
+</head>
+<body>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#gallery">How to order</a><a href="#menu">Menu</a><a href="#contact">Contact</a></nav>
+
+<header id="home">
+  <div class="intro">
+    <small>CAFÉ &amp; BAKERY</small>
+    <h1>The Winter<br>Oven</h1>
+    <p>Fresh bakes. Warm coffee.<br>Festive comfort.</p>
+    <a class="btn" href="#menu">Explore menu</a> <a class="btn line" href="#about">Our story</a>
+  </div>
+  <div class="plate hero"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a croissant"><path d="M42 38q18-14 37 0l-7 36q-12 6-23 0z"/><path d="M42 38Q27 37 21 51l28 23M79 38q15-1 21 13L72 74M21 51Q8 60 10 82q11-10 24-13M100 51q13 9 10 31q-11-10-24-13"/></svg></div>
+</header>
+<main>
+<section class="strip"><span><div class="plate small"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a coffee cup"><path d="M28 44h54v18c0 36-54 36-54 0zM82 50c24-3 22 27-4 25"/><ellipse cx="55" cy="44" rx="27" ry="6"/><ellipse cx="56" cy="91" rx="42" ry="6"/><path d="M44 34q-9-9 0-17t0-14M62 34q-9-9 0-17t0-14"/></svg></div>Speciality coffee</span><span><div class="plate small"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a bread loaf"><path d="M14 62C8 42 34 26 62 27c30 1 48 14 45 33-1 8-6 9-7 15l-2 10c-22 6-55 6-76 0l-2-13c-4-2-5-5-6-10z"/><path d="M36 34q12 9 12 25M58 30q13 10 13 27M81 35q10 8 10 20M22 72q38 9 76 2"/></svg></div>Fresh breads</span><span><div class="plate small"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a croissant"><path d="M42 38q18-14 37 0l-7 36q-12 6-23 0z"/><path d="M42 38Q27 37 21 51l28 23M79 38q15-1 21 13L72 74M21 51Q8 60 10 82q11-10 24-13M100 51q13 9 10 31q-11-10-24-13"/></svg></div>Daily pastries</span><span><div class="plate small"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a layered cake"><ellipse cx="60" cy="88" rx="50" ry="8"/><path d="M24 44v40q36 12 72 0V44"/><ellipse cx="60" cy="44" rx="36" ry="10"/><path d="M24 52q6 14 12 2q6 16 12 3q7 14 13 1q6 15 12 0q6 13 11-2q6 9 12-4M24 70q36 11 72 0"/><circle cx="60" cy="31" r="7"/><path d="M60 24q4-12 15-12"/></svg></div>Festive specials</span></section>
+<section id="about">
+  <h2>About us</h2>
+  <p>We are a neighbourhood bakery café where friends and families can share fresh cakes, cookies and coffee. This season, order your Christmas and New Year treats in advance.</p>
+</section>
+
+<section id="gallery">
+  <h2>How to order</h2>
+  <div class="steps"><article><div class="plate"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a layered cake"><ellipse cx="60" cy="88" rx="50" ry="8"/><path d="M24 44v40q36 12 72 0V44"/><ellipse cx="60" cy="44" rx="36" ry="10"/><path d="M24 52q6 14 12 2q6 16 12 3q7 14 13 1q6 15 12 0q6 13 11-2q6 9 12-4M24 70q36 11 72 0"/><circle cx="60" cy="31" r="7"/><path d="M60 24q4-12 15-12"/></svg></div><h3>Choose your treat</h3><p>Pick from our festive menu.</p></article><article><div class="plate"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a coffee cup"><path d="M28 44h54v18c0 36-54 36-54 0zM82 50c24-3 22 27-4 25"/><ellipse cx="55" cy="44" rx="27" ry="6"/><ellipse cx="56" cy="91" rx="42" ry="6"/><path d="M44 34q-9-9 0-17t0-14M62 34q-9-9 0-17t0-14"/></svg></div><h3>Place your order</h3><p>Tell us what you would like at the counter.</p></article><article><div class="plate"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of two cookies"><circle cx="45" cy="42" r="30"/><circle cx="75" cy="64" r="28"/><path d="M33 30l7-3 3 7-7 3zM55 27l6 3-4 5zM29 52l8 1-3 7zM68 56l8-2 2 7-7 3zM85 72l7 2-5 6zM61 77l7 3-6 5zM48 45h5M83 49l4 3"/></svg></div><h3>Collect and enjoy</h3><p>We confirm your pickup time.</p></article></div>
+</section>
+<section id="menu">
+  <h2>Festive <em>Favourites</em></h2>
+  <div class="slider"><div class="track"><div class="slide" style="--bg:#f1d9ae;--fg:#8a5520"><strong>Breads</strong><div class="plate big"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a bread loaf"><path d="M14 62C8 42 34 26 62 27c30 1 48 14 45 33-1 8-6 9-7 15l-2 10c-22 6-55 6-76 0l-2-13c-4-2-5-5-6-10z"/><path d="M36 34q12 9 12 25M58 30q13 10 13 27M81 35q10 8 10 20M22 72q38 9 76 2"/></svg></div><a class="btn" href="#cat0">View breads menu</a></div><div class="slide" style="--bg:#f3c9c4;--fg:#8e1f32"><strong>Cakes</strong><div class="plate big"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a layered cake"><ellipse cx="60" cy="88" rx="50" ry="8"/><path d="M24 44v40q36 12 72 0V44"/><ellipse cx="60" cy="44" rx="36" ry="10"/><path d="M24 52q6 14 12 2q6 16 12 3q7 14 13 1q6 15 12 0q6 13 11-2q6 9 12-4M24 70q36 11 72 0"/><circle cx="60" cy="31" r="7"/><path d="M60 24q4-12 15-12"/></svg></div><a class="btn" href="#cat1">View cakes menu</a></div><div class="slide" style="--bg:#f7d3e0;--fg:#a23b68"><strong>Muffins</strong><div class="plate big"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a muffin"><path d="M32 55l9 37h38l9-37M45 58l4 33M60 60v32M75 58l-4 33"/><path d="M28 56c-12-6-5-22 9-22 1-14 20-19 28-10 13-7 29 2 25 14 14 2 14 17 0 19q-31 8-62-1z"/><path d="M45 38l4 3M66 33l3 4M76 47l5 1M55 49l3 3"/></svg></div><a class="btn" href="#cat2">View muffins menu</a></div><div class="slide" style="--bg:#f8e2a8;--fg:#9a6200"><strong>Pastries</strong><div class="plate big"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a croissant"><path d="M42 38q18-14 37 0l-7 36q-12 6-23 0z"/><path d="M42 38Q27 37 21 51l28 23M79 38q15-1 21 13L72 74M21 51Q8 60 10 82q11-10 24-13M100 51q13 9 10 31q-11-10-24-13"/></svg></div><a class="btn" href="#cat3">View pastries menu</a></div><div class="slide" style="--bg:#e2ccb8;--fg:#4a2a16"><strong>Coffee</strong><div class="plate big"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a coffee cup"><path d="M28 44h54v18c0 36-54 36-54 0zM82 50c24-3 22 27-4 25"/><ellipse cx="55" cy="44" rx="27" ry="6"/><ellipse cx="56" cy="91" rx="42" ry="6"/><path d="M44 34q-9-9 0-17t0-14M62 34q-9-9 0-17t0-14"/></svg></div><a class="btn" href="#cat4">View coffee menu</a></div><div class="slide" style="--bg:#d9e3c4;--fg:#4d6227"><strong>Cookies</strong><div class="plate big"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of two cookies"><circle cx="45" cy="42" r="30"/><circle cx="75" cy="64" r="28"/><path d="M33 30l7-3 3 7-7 3zM55 27l6 3-4 5zM29 52l8 1-3 7zM68 56l8-2 2 7-7 3zM85 72l7 2-5 6zM61 77l7 3-6 5zM48 45h5M83 49l4 3"/></svg></div><a class="btn" href="#cat5">View cookies menu</a></div></div><button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button></div>
+  <div class="tabs"><a href="#cat0">Breads</a><a href="#cat1">Cakes</a><a href="#cat2">Muffins and cupcakes</a><a href="#cat3">Pastries</a><a href="#cat4">Coffee and hot drinks</a><a href="#cat5">Cookies</a></div>
+  <div class="grid"><article class="card" id="cat0"><div class="pic"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a bread loaf"><path d="M14 62C8 42 34 26 62 27c30 1 48 14 45 33-1 8-6 9-7 15l-2 10c-22 6-55 6-76 0l-2-13c-4-2-5-5-6-10z"/><path d="M36 34q12 9 12 25M58 30q13 10 13 27M81 35q10 8 10 20M22 72q38 9 76 2"/></svg></div><h3>Breads</h3><a class="btn open" href="#cat0">View full menu</a><ul class="items"><li><span>White sandwich loaf</span><b>₹60</b></li><li><span>Whole wheat bread</span><b>₹80</b></li><li><span>Multigrain bread</span><b>₹100</b></li><li><span>Garlic bread</span><b>₹120</b></li></ul><a class="btn back" href="#menu">← Back to all sections</a></article><article class="card" id="cat1"><div class="pic"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a layered cake"><ellipse cx="60" cy="88" rx="50" ry="8"/><path d="M24 44v40q36 12 72 0V44"/><ellipse cx="60" cy="44" rx="36" ry="10"/><path d="M24 52q6 14 12 2q6 16 12 3q7 14 13 1q6 15 12 0q6 13 11-2q6 9 12-4M24 70q36 11 72 0"/><circle cx="60" cy="31" r="7"/><path d="M60 24q4-12 15-12"/></svg></div><h3>Cakes (500 g)</h3><a class="btn open" href="#cat1">View full menu</a><ul class="items"><li><span>Chocolate cake</span><b>₹400</b></li><li><span>Red velvet cake</span><b>₹500</b></li><li><span>Carrot cake</span><b>₹450</b></li><li><span>Mixed fruit cake</span><b>₹350</b></li><li><span>Christmas plum cake</span><b>₹350</b></li></ul><a class="btn back" href="#menu">← Back to all sections</a></article><article class="card" id="cat2"><div class="pic"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a muffin"><path d="M32 55l9 37h38l9-37M45 58l4 33M60 60v32M75 58l-4 33"/><path d="M28 56c-12-6-5-22 9-22 1-14 20-19 28-10 13-7 29 2 25 14 14 2 14 17 0 19q-31 8-62-1z"/><path d="M45 38l4 3M66 33l3 4M76 47l5 1M55 49l3 3"/></svg></div><h3>Muffins and cupcakes</h3><a class="btn open" href="#cat2">View full menu</a><ul class="items"><li><span>Chocolate chip muffin</span><b>₹80</b></li><li><span>Blueberry muffin</span><b>₹90</b></li><li><span>Banana walnut muffin</span><b>₹85</b></li><li><span>New Year cupcake</span><b>₹70</b></li></ul><a class="btn back" href="#menu">← Back to all sections</a></article><article class="card" id="cat3"><div class="pic"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a croissant"><path d="M42 38q18-14 37 0l-7 36q-12 6-23 0z"/><path d="M42 38Q27 37 21 51l28 23M79 38q15-1 21 13L72 74M21 51Q8 60 10 82q11-10 24-13M100 51q13 9 10 31q-11-10-24-13"/></svg></div><h3>Pastries</h3><a class="btn open" href="#cat3">View full menu</a><ul class="items"><li><span>Butter croissant</span><b>₹110</b></li><li><span>Black forest pastry</span><b>₹90</b></li><li><span>Pineapple pastry</span><b>₹70</b></li><li><span>Cinnamon roll</span><b>₹120</b></li></ul><a class="btn back" href="#menu">← Back to all sections</a></article><article class="card" id="cat4"><div class="pic"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of a coffee cup"><path d="M28 44h54v18c0 36-54 36-54 0zM82 50c24-3 22 27-4 25"/><ellipse cx="55" cy="44" rx="27" ry="6"/><ellipse cx="56" cy="91" rx="42" ry="6"/><path d="M44 34q-9-9 0-17t0-14M62 34q-9-9 0-17t0-14"/></svg></div><h3>Coffee and hot drinks</h3><a class="btn open" href="#cat4">View full menu</a><ul class="items"><li><span>Espresso</span><b>₹90</b></li><li><span>Cappuccino</span><b>₹130</b></li><li><span>Café latte</span><b>₹140</b></li><li><span>Hot chocolate</span><b>₹150</b></li></ul><a class="btn back" href="#menu">← Back to all sections</a></article><article class="card" id="cat5"><div class="pic"><svg class="doodle" viewBox="0 0 120 100" role="img" aria-label="Sketch of two cookies"><circle cx="45" cy="42" r="30"/><circle cx="75" cy="64" r="28"/><path d="M33 30l7-3 3 7-7 3zM55 27l6 3-4 5zM29 52l8 1-3 7zM68 56l8-2 2 7-7 3zM85 72l7 2-5 6zM61 77l7 3-6 5zM48 45h5M83 49l4 3"/></svg></div><h3>Cookies</h3><a class="btn open" href="#cat5">View full menu</a><ul class="items"><li><span>Gingerbread, box of 6</span><b>₹220</b></li><li><span>Choco chip, box of 6</span><b>₹180</b></li><li><span>Butter cookies, 250 g</span><b>₹160</b></li></ul><a class="btn back" href="#menu">← Back to all sections</a></article></div>
+</section>
+<section class="quote"><small>THE CAFÉ EXPERIENCE</small><p>Good bakes,<br>merry days.</p></section>
+<section id="contact">
+  <h2>Visit us</h2>
+  <p>Sample Street, Agra<br>Open daily, 9 AM to 9 PM</p>
+  <p>For festive orders and questions, please visit us during opening hours. We look forward to welcoming you.</p>
+</section>
+</main>
+<footer>Season’s greetings from The Winter Oven</footer>
+<script>
+for (let i = 0; i < 12; i++) {
+  const f = document.createElement("span");
+  f.className = "flake"; f.textContent = "❄"; f.setAttribute("aria-hidden", "true");
+  f.style.left = Math.random() * 97 + "vw";
+  f.style.animationDuration = 6 + Math.random() * 8 + "s";
+  f.style.animationDelay = -Math.random() * 10 + "s";
+  document.body.appendChild(f);
+}
+
+function showPage() {
+  const card = /^#cat\d$/.test(location.hash) ? document.querySelector(location.hash) : null;
+  document.querySelectorAll("#menu .card").forEach(c => c.classList.toggle("active", c === card));
+  document.body.classList.toggle("viewing", !!card);
+  const target = card ? document.getElementById("menu") : location.hash && document.querySelector(location.hash);
+  if (target) target.scrollIntoView({ behavior: "instant" });
+}
+window.addEventListener("hashchange", showPage);
+showPage();
+
+const slides = document.querySelectorAll(".slide"), slider = document.querySelector(".slider");
+let current = 0;
+function go(n) {
+  current = (n + slides.length) % slides.length;
+  document.querySelector(".track").style.transform = `translateX(-${current * 100}%)`;
+  slides.forEach((s, i) => { s.classList.toggle("on", i === current); s.inert = i !== current; });
+}
+document.querySelector(".prev").onclick = () => go(current - 1);
+document.querySelector(".next").onclick = () => go(current + 1);
+go(0);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+  setInterval(() => { if (!slider.matches(":hover, :focus-within")) go(current + 1); }, 3500);
+</script>
+</body>
+</html>
